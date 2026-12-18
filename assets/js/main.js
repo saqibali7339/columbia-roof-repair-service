@@ -53,17 +53,17 @@
       var ep = f.getAttribute('data-endpoint');
       if (!f.checkValidity()) { f.reportValidity(); return; }
       if (!ep) {
-        msg.textContent = 'Thanks! Online requests are being connected — for the fastest response please call us now.';
+        msg.textContent = 'Thanks! Online requests are being connected with an independent local roofing provider.';
         msg.classList.add('show');
         return;
       }
       fetch(ep, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
         .then(function (r) {
-          msg.textContent = r.ok ? 'Thanks — your request was sent. We will be in touch shortly.' : 'Something went wrong. Please call us instead.';
+          msg.textContent = r.ok ? 'Thanks — your request was sent and is being connected with an independent local roofing provider.' : 'Something went wrong. Please email info@columbia-roof-repair-service.com instead.';
           msg.classList.add('show');
           if (r.ok) f.reset();
         })
-        .catch(function () { msg.textContent = 'Something went wrong. Please call us instead.'; msg.classList.add('show'); });
+        .catch(function () { msg.textContent = 'Something went wrong. Please email info@columbia-roof-repair-service.com instead.'; msg.classList.add('show'); });
     });
   });
 
